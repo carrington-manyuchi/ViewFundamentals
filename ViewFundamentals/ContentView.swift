@@ -8,14 +8,17 @@
 import SwiftUI
 
 struct ContentView: View {
+    @State private var username = ""
+    
     var body: some View {
         VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
+            TextField("Username", text: $username)
+                .textFieldStyle(.roundedBorder)
+                .padding(.horizontal, 30)
+                .font(.system(size: 15, weight: .semibold))
+                .keyboardType(.alphabet)
+                .textContentType(.username)
         }
-        .padding()
     }
 }
 
